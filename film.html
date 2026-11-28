@@ -27,6 +27,8 @@ a{color:inherit}
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,4vw,44px)}
 .logo{background:rgba(255,255,255,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:4px 16px 6px;border-radius:999px;font-weight:900;font-size:30px;letter-spacing:-.02em;text-decoration:none;color:var(--red);display:flex;align-items:center;gap:8px}
 .logo .lg{height:44px;width:auto;display:block}@media(max-width:760px){.logo .lg{height:36px}}
+.nav{transition:background .35s,box-shadow .35s}
+.nav.solid{background:rgba(255,246,224,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(98,25,19,.1)}
 .nav .links{display:flex;gap:6px;background:rgba(255,255,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:6px;border-radius:999px}
 .nav .links a{text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;transition:background .2s}
 .nav .links a:hover{background:#fff}
@@ -109,9 +111,10 @@ a{color:inherit}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
 .it{background:#fff;border-radius:28px;padding:18px 18px 22px;position:relative;transition:transform .35s cubic-bezier(.2,.9,.2,1),box-shadow .35s;box-shadow:0 2px 0 rgba(43,22,8,.08)}
 .it:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 18px 30px rgba(43,22,8,.12)}
-.it .ph{aspect-ratio:1.35;border-radius:20px;background:var(--y);display:grid;place-items:center;overflow:hidden}
-.it .ph img{height:88%;width:auto;transition:transform .9s cubic-bezier(.2,.9,.2,1)}
-.it .ph img.cover{width:100%;height:100%;object-fit:cover}
+.it .ph{position:relative;aspect-ratio:1.35;border-radius:20px;background:var(--y);overflow:hidden}
+@supports not (aspect-ratio:1){.it .ph{height:0;padding-bottom:74%}}
+.it .ph img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;padding:6%;box-sizing:border-box;transition:transform .9s cubic-bezier(.2,.9,.2,1)}
+.it .ph img.cover{object-fit:cover;padding:0}
 .it:hover .ph img{transform:rotate(25deg) scale(1.05)}
 .it:hover .ph img.cover{transform:scale(1.06)}
 .it .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:16px}
@@ -463,6 +466,9 @@ a{color:inherit}
       cTag.style.opacity=a.toFixed(3);cSh.style.opacity=(.15+seg(p,.08,.3)*.85).toFixed(3);
     }
     requestAnimationFrame(cf)})();
+
+  // ===== ניווט עם רקע אחרי הפתיחה =====
+  (function(){var nav=document.querySelector('.nav'),mk=document.querySelector('.marq');function u(){nav.classList.toggle('solid',mk.getBoundingClientRect().top<70)}addEventListener('scroll',u,{passive:true});u()})();
   // ===== סרט רץ =====
   var mw=["פיצה","רונה","רעננה","בן גוריון 3","יוצאת חמה"],mq='';for(var q=0;q<4;q++)mw.forEach(function(w){mq+='<span>'+w+'</span>'});document.getElementById('mq').innerHTML=mq;
 
